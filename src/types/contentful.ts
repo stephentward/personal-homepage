@@ -16,6 +16,7 @@ export interface AboutContent {
 }
 
 export interface ProjectContent {
+  id: string
   title: string
   description: string
   url: string

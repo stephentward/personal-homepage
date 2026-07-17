@@ -32,6 +32,7 @@ const mockData: SiteContent = {
   },
   projects: [
     {
+      id: 'test-id-1',
       title: 'My Project',
       description: 'A cool project',
       url: 'https://example.com',

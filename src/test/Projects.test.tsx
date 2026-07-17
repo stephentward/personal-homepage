@@ -4,8 +4,8 @@ import { Projects } from '../components/Projects'
 import type { ProjectContent } from '../types/contentful'
 
 const mockProjects: ProjectContent[] = [
-  { title: 'Alpha', description: 'First project', url: 'https://alpha.com', image: undefined, order: 1 },
-  { title: 'Beta', description: 'Second project', url: 'https://beta.com', image: undefined, order: 2 },
+  { id: 'test-id-1', title: 'Alpha', description: 'First project', url: 'https://alpha.com', image: undefined, order: 1 },
+  { id: 'test-id-2', title: 'Beta', description: 'Second project', url: 'https://beta.com', image: undefined, order: 2 },
 ]
 
 describe('Projects', () => {

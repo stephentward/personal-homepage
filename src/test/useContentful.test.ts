@@ -9,6 +9,7 @@ const mockAboutEntry = {
   fields: { bio: { nodeType: 'document', content: [] }, photo: undefined },
 }
 const mockProjectEntry = {
+  sys: { id: 'test-id-1' },
   fields: { title: 'Project 1', description: 'Desc', url: 'https://example.com', image: undefined, order: 1 },
 }
 const mockContactEntry = {
@@ -69,8 +70,8 @@ describe('useContentful', () => {
   })
 
   it('projects are sorted by order field ascending', async () => {
-    const projectA = { fields: { title: 'B', description: '', url: '', image: undefined, order: 2 } }
-    const projectB = { fields: { title: 'A', description: '', url: '', image: undefined, order: 1 } }
+    const projectA = { sys: { id: 'test-id-2' }, fields: { title: 'B', description: '', url: '', image: undefined, order: 2 } }
+    const projectB = { sys: { id: 'test-id-1' }, fields: { title: 'A', description: '', url: '', image: undefined, order: 1 } }
     mockGetEntries
       .mockResolvedValueOnce({ items: [mockHeroEntry] })
       .mockResolvedValueOnce({ items: [mockAboutEntry] })

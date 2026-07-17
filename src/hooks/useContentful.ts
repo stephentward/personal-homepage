@@ -37,9 +37,13 @@ export function useContentful(): {
         client.getEntries<{ fields: ContactContent }>({ content_type: 'contact', limit: 1 }),
       ])
 
+      if (!heroRes.items[0]) throw new Error('No hero entry found in Contentful. Publish a "hero" content type entry.')
+      if (!aboutRes.items[0]) throw new Error('No about entry found in Contentful. Publish an "about" content type entry.')
+      if (!contactRes.items[0]) throw new Error('No contact entry found in Contentful. Publish a "contact" content type entry.')
+
       const projects: ProjectContent[] = projectsRes.items
-        .map((item) => item.fields as unknown as ProjectContent)
-        .sort((a, b) => a.order - b.order)
+        .map((item) => ({ ...(item.fields as unknown as ProjectContent), id: item.sys.id }))
+        .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
 
       setData({
         hero: heroRes.items[0].fields as unknown as HeroContent,

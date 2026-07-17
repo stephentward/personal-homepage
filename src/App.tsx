@@ -17,11 +17,11 @@ export default function App() {
       <Navbar />
       {error && !dismissed && (
         <div className="pt-16">
-          <ErrorBanner message={error} onRetry={retry} onDismiss={() => setDismissed(true)} />
+          <ErrorBanner message={error} onRetry={() => { setDismissed(false); retry() }} onDismiss={() => setDismissed(true)} />
         </div>
       )}
       <main>
-        {loading || !data ? (
+        {!data ? (
           <>
             <SkeletonSection />
             <SkeletonSection />
