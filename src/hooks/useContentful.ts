@@ -1,0 +1,63 @@
+import { useState, useEffect, useCallback } from 'react'
+import { createClient } from 'contentful'
+import type { SiteContent, HeroContent, AboutContent, ProjectContent, ContactContent } from '../types/contentful'
+
+export function useContentful(): {
+  data: SiteContent | null
+  loading: boolean
+  error: string | null
+  retry: () => void
+} {
+  const [data, setData] = useState<SiteContent | null>(null)
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState<string | null>(null)
+
+  const fetchContent = useCallback(async () => {
+    setLoading(true)
+    setError(null)
+
+    const spaceId = import.meta.env.VITE_CONTENTFUL_SPACE_ID
+    const accessToken = import.meta.env.VITE_CONTENTFUL_ACCESS_TOKEN
+
+    if (!spaceId || !accessToken) {
+      const msg = 'Missing env vars: VITE_CONTENTFUL_SPACE_ID and VITE_CONTENTFUL_ACCESS_TOKEN are required'
+      console.error(msg)
+      setError(msg)
+      setLoading(false)
+      return
+    }
+
+    const client = createClient({ space: spaceId, accessToken })
+
+    try {
+      const [heroRes, aboutRes, projectsRes, contactRes] = await Promise.all([
+        client.getEntries<{ fields: HeroContent }>({ content_type: 'hero', limit: 1 }),
+        client.getEntries<{ fields: AboutContent }>({ content_type: 'about', limit: 1 }),
+        client.getEntries<{ fields: ProjectContent }>({ content_type: 'project' }),
+        client.getEntries<{ fields: ContactContent }>({ content_type: 'contact', limit: 1 }),
+      ])
+
+      const projects: ProjectContent[] = projectsRes.items
+        .map((item) => item.fields as unknown as ProjectContent)
+        .sort((a, b) => a.order - b.order)
+
+      setData({
+        hero: heroRes.items[0].fields as unknown as HeroContent,
+        about: aboutRes.items[0].fields as unknown as AboutContent,
+        projects,
+        contact: contactRes.items[0].fields as unknown as ContactContent,
+      })
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : 'Unknown error fetching content'
+      setError(msg)
+    } finally {
+      setLoading(false)
+    }
+  }, [])
+
+  useEffect(() => {
+    fetchContent()
+  }, [fetchContent])
+
+  return { data, loading, error, retry: fetchContent }
+}
