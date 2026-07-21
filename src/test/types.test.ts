@@ -1,5 +1,5 @@
-import { describe, it, expectTypeOf } from 'vitest'
-import type { HeroContent, AboutContent, ProjectContent, ContactContent, SiteContent } from '../types/contentful'
+import { describe, it, expect, expectTypeOf } from 'vitest'
+import type { HeroContent, AboutContent, ProjectContent, SiteContent } from '../types/contentful'
 
 describe('Contentful types', () => {
   it('HeroContent has required string fields', () => {

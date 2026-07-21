@@ -31,10 +31,10 @@ export function useContentful(): {
 
     try {
       const [heroRes, aboutRes, projectsRes, contactRes] = await Promise.all([
-        client.getEntries<{ fields: HeroContent }>({ content_type: 'hero', limit: 1 }),
-        client.getEntries<{ fields: AboutContent }>({ content_type: 'about', limit: 1 }),
-        client.getEntries<{ fields: ProjectContent }>({ content_type: 'project' }),
-        client.getEntries<{ fields: ContactContent }>({ content_type: 'contact', limit: 1 }),
+        client.getEntries({ content_type: 'hero', limit: 1 }),
+        client.getEntries({ content_type: 'about', limit: 1 }),
+        client.getEntries({ content_type: 'project' }),
+        client.getEntries({ content_type: 'contact', limit: 1 }),
       ])
 
       if (!heroRes.items[0]) throw new Error('No hero entry found in Contentful. Publish a "hero" content type entry.')

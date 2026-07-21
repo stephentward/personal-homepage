@@ -3,16 +3,17 @@ import { render, screen } from '@testing-library/react'
 import App from '../App'
 import { useContentful } from '../hooks/useContentful'
 import type { SiteContent } from '../types/contentful'
+import { BLOCKS } from '@contentful/rich-text-types'
 import type { Document } from '@contentful/rich-text-types'
 
 vi.mock('../hooks/useContentful')
 
 const mockBio: Document = {
-  nodeType: 'document',
+  nodeType: BLOCKS.DOCUMENT,
   data: {},
   content: [
     {
-      nodeType: 'paragraph',
+      nodeType: BLOCKS.PARAGRAPH,
       data: {},
       content: [{ nodeType: 'text', value: 'I am a developer.', marks: [], data: {} }],
     },
@@ -27,7 +28,7 @@ const mockData: SiteContent = {
     ctaUrl: '#projects',
   },
   about: {
-    bio: mockBio as unknown as import('contentful').Document,
+    bio: mockBio,
     photo: undefined,
   },
   projects: [

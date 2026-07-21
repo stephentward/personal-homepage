@@ -2,14 +2,15 @@ import { describe, it, expect } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import { About } from '../components/About'
 import type { AboutContent } from '../types/contentful'
+import { BLOCKS } from '@contentful/rich-text-types'
 import type { Document } from '@contentful/rich-text-types'
 
 const mockBio: Document = {
-  nodeType: 'document',
+  nodeType: BLOCKS.DOCUMENT,
   data: {},
   content: [
     {
-      nodeType: 'paragraph',
+      nodeType: BLOCKS.PARAGRAPH,
       data: {},
       content: [{ nodeType: 'text', value: 'I am a developer.', marks: [], data: {} }],
     },
@@ -17,7 +18,7 @@ const mockBio: Document = {
 }
 
 const mockData: AboutContent = {
-  bio: mockBio as unknown as import('contentful').Document,
+  bio: mockBio,
   photo: undefined,
 }
 

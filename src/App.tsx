@@ -9,7 +9,7 @@ import { SkeletonSection } from './components/SkeletonSection'
 import { ErrorBanner } from './components/ErrorBanner'
 
 export default function App() {
-  const { data, loading, error, retry } = useContentful()
+  const { data, error, retry } = useContentful()
   const [dismissed, setDismissed] = useState(false)
 
   return (
