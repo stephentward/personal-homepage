@@ -30,9 +30,15 @@ export interface ContactContent {
   linkedinUrl: string
 }
 
+export interface PrivacyPolicyContent {
+  title: string
+  body: Document
+}
+
 export interface SiteContent {
   hero: HeroContent
   about: AboutContent
   projects: ProjectContent[]
   contact: ContactContent
+  privacyPolicy: PrivacyPolicyContent
 }
