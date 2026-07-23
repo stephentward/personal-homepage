@@ -80,9 +80,17 @@ describe('App', () => {
     expect(screen.getByRole('heading', { name: /contact/i })).toBeInTheDocument()
   })
 
-  it('renders a Privacy Policy footer link', () => {
+  it('renders a Privacy Policy footer button', () => {
     render(<App />)
-    expect(screen.getByRole('link', { name: /privacy policy/i })).toHaveAttribute('href', '/privacy-policy')
+    expect(screen.getByRole('button', { name: /privacy policy/i })).toBeInTheDocument()
+  })
+
+  it('opens the modal and pushes /privacy-policy to history when footer button is clicked', () => {
+    const pushState = vi.spyOn(window.history, 'pushState')
+    render(<App />)
+    fireEvent.click(screen.getByRole('button', { name: /privacy policy/i }))
+    expect(screen.getByRole('heading', { name: 'Privacy Policy' })).toBeInTheDocument()
+    expect(pushState).toHaveBeenCalledWith({}, '', '/privacy-policy')
   })
 
   it('opens privacy policy modal when pathname is /privacy-policy', () => {

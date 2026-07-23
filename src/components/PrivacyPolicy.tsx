@@ -10,8 +10,15 @@ interface Props {
 export function PrivacyPolicy({ data, onClose }: Props) {
   useEffect(() => {
     document.body.classList.add('overflow-hidden')
-    return () => document.body.classList.remove('overflow-hidden')
-  }, [])
+    function handleKeyDown(e: KeyboardEvent) {
+      if (e.key === 'Escape') onClose()
+    }
+    document.addEventListener('keydown', handleKeyDown)
+    return () => {
+      document.body.classList.remove('overflow-hidden')
+      document.removeEventListener('keydown', handleKeyDown)
+    }
+  }, [onClose])
 
   return (
     <div
@@ -22,6 +29,9 @@ export function PrivacyPolicy({ data, onClose }: Props) {
       <div
         className="relative bg-white rounded-lg shadow-xl max-w-2xl w-full p-8"
         data-testid="privacy-panel"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="privacy-title"
         onClick={(e) => e.stopPropagation()}
       >
         <button
@@ -31,7 +41,7 @@ export function PrivacyPolicy({ data, onClose }: Props) {
         >
           &times;
         </button>
-        <h1 className="text-2xl font-bold text-gray-900 mb-6">{data.title}</h1>
+        <h2 id="privacy-title" className="text-2xl font-bold text-gray-900 mb-6">{data.title}</h2>
         <div className="prose prose-gray max-w-none text-gray-700 space-y-4">
           {documentToReactComponents(data.body)}
         </div>

@@ -52,4 +52,11 @@ describe('PrivacyPolicy', () => {
     fireEvent.click(screen.getByTestId('privacy-panel'))
     expect(onClose).not.toHaveBeenCalled()
   })
+
+  it('calls onClose when Escape key is pressed', () => {
+    const onClose = vi.fn()
+    render(<PrivacyPolicy data={mockData} onClose={onClose} />)
+    fireEvent.keyDown(document, { key: 'Escape' })
+    expect(onClose).toHaveBeenCalledOnce()
+  })
 })

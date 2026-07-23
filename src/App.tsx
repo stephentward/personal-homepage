@@ -48,9 +48,15 @@ export default function App() {
             <Projects data={data.projects} />
             <Contact data={data.contact} />
             <footer className="text-center py-6 text-sm text-gray-400">
-              <a href="/privacy-policy" className="hover:text-gray-600 transition-colors">
+              <button
+                className="hover:text-gray-600 transition-colors cursor-pointer"
+                onClick={() => {
+                  window.history.pushState({}, '', '/privacy-policy')
+                  setShowPrivacyPolicy(true)
+                }}
+              >
                 Privacy Policy
-              </a>
+              </button>
             </footer>
           </>
         )}
