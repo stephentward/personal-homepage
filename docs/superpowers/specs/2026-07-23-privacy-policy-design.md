@@ -57,22 +57,7 @@ privacyPolicy: PrivacyPolicyContent
 
 **Dev server (`vite.config.ts`):**
 
-```ts
-server: {
-  proxy: {},
-},
-// Add rewrite so /privacy-policy serves index.html
-```
-
-Via Vite's `server.historyApiFallback` or a custom middleware rewrite:
-
-```ts
-server: {
-  historyApiFallback: {
-    rewrites: [{ from: /^\/privacy-policy$/, to: '/index.html' }],
-  },
-}
-```
+Vite serves `index.html` for unknown routes by default in dev mode (`appType: 'spa'` is the default), so no extra config is needed for development. The production rewrite handles the deployed case.
 
 **Production (`vercel.json`):**
 
