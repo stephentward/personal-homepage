@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from 'react'
 import { createClient } from 'contentful'
-import type { SiteContent, HeroContent, AboutContent, ProjectContent, ContactContent } from '../types/contentful'
+import type { SiteContent, HeroContent, AboutContent, ProjectContent, ContactContent, PrivacyPolicyContent } from '../types/contentful'
 
 export function useContentful(): {
   data: SiteContent | null
@@ -30,16 +30,18 @@ export function useContentful(): {
     const client = createClient({ space: spaceId, accessToken })
 
     try {
-      const [heroRes, aboutRes, projectsRes, contactRes] = await Promise.all([
+      const [heroRes, aboutRes, projectsRes, contactRes, privacyPolicyRes] = await Promise.all([
         client.getEntries({ content_type: 'hero', limit: 1 }),
         client.getEntries({ content_type: 'about', limit: 1 }),
         client.getEntries({ content_type: 'project' }),
         client.getEntries({ content_type: 'contact', limit: 1 }),
+        client.getEntries({ content_type: 'privacyPolicy', limit: 1 }),
       ])
 
       if (!heroRes.items[0]) throw new Error('No hero entry found in Contentful. Publish a "hero" content type entry.')
       if (!aboutRes.items[0]) throw new Error('No about entry found in Contentful. Publish an "about" content type entry.')
       if (!contactRes.items[0]) throw new Error('No contact entry found in Contentful. Publish a "contact" content type entry.')
+      if (!privacyPolicyRes.items[0]) throw new Error('No privacyPolicy entry found in Contentful. Publish a "privacyPolicy" content type entry.')
 
       const projects: ProjectContent[] = projectsRes.items
         .map((item) => ({ ...(item.fields as unknown as ProjectContent), id: item.sys.id }))
@@ -50,6 +52,7 @@ export function useContentful(): {
         about: aboutRes.items[0].fields as unknown as AboutContent,
         projects,
         contact: contactRes.items[0].fields as unknown as ContactContent,
+        privacyPolicy: privacyPolicyRes.items[0].fields as unknown as PrivacyPolicyContent,
       })
     } catch (err) {
       const msg = err instanceof Error ? err.message : 'Unknown error fetching content'

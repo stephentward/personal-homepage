@@ -15,6 +15,9 @@ const mockProjectEntry = {
 const mockContactEntry = {
   fields: { email: 'jane@example.com', githubUrl: 'https://github.com/jane', linkedinUrl: 'https://linkedin.com/in/jane' },
 }
+const mockPrivacyPolicyEntry = {
+  fields: { title: 'Privacy Policy', body: { nodeType: 'document', content: [] } },
+}
 
 const mockGetEntries = vi.fn()
 
@@ -43,6 +46,7 @@ describe('useContentful', () => {
       .mockResolvedValueOnce({ items: [mockAboutEntry] })
       .mockResolvedValueOnce({ items: [mockProjectEntry] })
       .mockResolvedValueOnce({ items: [mockContactEntry] })
+      .mockResolvedValueOnce({ items: [mockPrivacyPolicyEntry] })
 
     const { result } = renderHook(() => useContentful())
 
@@ -51,6 +55,20 @@ describe('useContentful', () => {
     expect(result.current.data?.hero.name).toBe('Jane Doe')
     expect(result.current.data?.projects).toHaveLength(1)
     expect(result.current.data?.projects[0].title).toBe('Project 1')
+    expect(result.current.data?.privacyPolicy.title).toBe('Privacy Policy')
+  })
+
+  it('sets error when privacyPolicy entry is missing', async () => {
+    mockGetEntries
+      .mockResolvedValueOnce({ items: [mockHeroEntry] })
+      .mockResolvedValueOnce({ items: [mockAboutEntry] })
+      .mockResolvedValueOnce({ items: [mockProjectEntry] })
+      .mockResolvedValueOnce({ items: [mockContactEntry] })
+      .mockResolvedValueOnce({ items: [] })
+
+    const { result } = renderHook(() => useContentful())
+    await waitFor(() => expect(result.current.loading).toBe(false))
+    expect(result.current.error).toMatch(/privacyPolicy/)
   })
 
   it('sets error string when fetch throws', async () => {
@@ -77,6 +95,7 @@ describe('useContentful', () => {
       .mockResolvedValueOnce({ items: [mockAboutEntry] })
       .mockResolvedValueOnce({ items: [projectA, projectB] })
       .mockResolvedValueOnce({ items: [mockContactEntry] })
+      .mockResolvedValueOnce({ items: [mockPrivacyPolicyEntry] })
 
     const { result } = renderHook(() => useContentful())
     await waitFor(() => expect(result.current.loading).toBe(false))
